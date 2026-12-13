@@ -27,9 +27,9 @@ RETIRED_MAP = "glast_01"
 def main():
     import_native_stage(MAP, FOLDER, MONSTERS, __doc__)
     manifest_path = ASSETS/"manifest.json"
-    manifest = json.loads(manifest_path.read_text())
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     if manifest["maps"].pop(RETIRED_MAP, None):
-        manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2)+"\n")
+        manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2)+ "\n", encoding="utf-8")
     shutil.rmtree(ASSETS/f"maps/{RETIRED_MAP}", ignore_errors=True)
 
 

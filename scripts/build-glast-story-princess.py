@@ -50,7 +50,7 @@ def preserve_princess_top(image, back):
 
 def native_walk_body():
     parts = ASSETS / "parts"
-    sheet = json.loads((parts / WALK_BODY).read_text())
+    sheet = json.loads((parts / WALK_BODY).read_text(encoding="utf-8"))
     atlas = Image.open(parts / sheet["image"]).convert("RGBA")
     palette = np.asarray(Image.open(parts / sheet["palette"]).convert("RGBA"))[0]
     return sheet, atlas, palette
@@ -99,7 +99,7 @@ def walk_frames(native, direction, body):
 
 def add_walk_cycle(target):
     path = target / (SPRITE + ".json")
-    sheet = json.loads(path.read_text())
+    sheet = json.loads(path.read_text(encoding="utf-8"))
     png = target / sheet["image"]
     with Image.open(png) as atlas:
         atlas = atlas.convert("RGBA")
@@ -127,13 +127,13 @@ def main():
     parser.add_argument("--source", type=Path, required=True)
     args = parser.parse_args()
     manifest_path = ASSETS / "manifest.json"
-    manifest = json.loads(manifest_path.read_text())
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     target = ASSETS / "sprites/story"
     target.mkdir(parents=True, exist_ok=True)
     report = build_sprite(Client(args.source.resolve()), SPRITE, target, manifest,
                           source=SOURCE, folder="story", truecolor=True, states=("idle",))
     report["atlasSize"] = add_walk_cycle(target)
-    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({**report, "walkFramesPerDirection": 8}, ensure_ascii=False))
 
 

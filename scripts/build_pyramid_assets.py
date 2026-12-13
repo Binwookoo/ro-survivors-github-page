@@ -24,7 +24,7 @@ MONSTERS = ("mummy", "ancient_mummy", "isis", "matyr", "mimic", "osiris")
 
 
 def dump(path, value):
-    path.write_text(json.dumps(value, ensure_ascii=False, separators=(",", ":")) + "\n")
+    path.write_text(json.dumps(value, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
 
 
 def source_metadata(source):
@@ -253,7 +253,7 @@ def main():
     args = parser.parse_args()
     client = Client(args.source.resolve())
     manifest_path = ASSETS/'manifest.json'
-    manifest = json.loads(manifest_path.read_text())
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     for category,folder in (('sprites','sprites/pyramid/'),('sounds','sounds/pyramid/')):
         manifest[category] = {key:value for key,value in manifest[category].items()
                               if not value.startswith(folder) and not (category=='sounds' and key.startswith('pyramid_'))}
@@ -275,7 +275,7 @@ def main():
             dest.parent.mkdir(parents=True,exist_ok=True)
             shutil.copytree(src,dest)
     manifest['maps']['pyramid'] = 'maps/pyramid/map.json'
-    manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n")
+    manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+ "\n", encoding="utf-8")
     outputs = []
     for folder in ('maps/pyramid','sprites/pyramid','sounds/pyramid'):
         for path in sorted((ASSETS/folder).rglob('*')):

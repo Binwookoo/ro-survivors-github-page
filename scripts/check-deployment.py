@@ -55,7 +55,7 @@ def check(root):
         if not (root / name).is_file():
             raise DeploymentError(f"Missing required file: {name}")
     for name in ("app-manifest.json", "status.json", "assets/manifest.json"):
-        json.loads((root / name).read_text())
+        json.loads((root / name).read_text(encoding="utf-8"))
 
     # sw.js keeps placeholders in git; check that they are intact and that the worker they become is valid.
     try:
@@ -65,8 +65,8 @@ def check(root):
     cached = set(precache.shell_paths(root))
     with tempfile.TemporaryDirectory() as directory:
         rendered = Path(directory) / "sw.js"
-        rendered.write_text(worker)
-        result = subprocess.run(["node", "--check", str(rendered)], capture_output=True, text=True)
+        rendered.write_text(worker, encoding="utf-8")
+        result = subprocess.run(["node", "--check", str(rendered)], capture_output=True, text=True, encoding="utf-8", errors="replace")
         if result.returncode:
             raise DeploymentError(f"Generated sw.js is not valid JavaScript:\n{result.stderr[-3000:]}")
 
@@ -79,16 +79,16 @@ def check(root):
 
     for html in root.glob("*.html"):
         parser = Resources()
-        parser.feed(html.read_text())
+        parser.feed(html.read_text(encoding="utf-8"))
         for url in parser.urls:
             require_cached(html, url)
     scripts = sorted(root.rglob("*.js"))
     for script in scripts:
-        source = script.read_text()
+        source = script.read_text(encoding="utf-8")
         for pattern in (STATIC_IMPORT, DYNAMIC_IMPORT):
             for match in pattern.finditer(source):
                 require_cached(script, match[1])
-        result = subprocess.run(["node", "--check", str(script)], capture_output=True, text=True)
+        result = subprocess.run(["node", "--check", str(script)], capture_output=True, text=True, encoding="utf-8", errors="replace")
         if result.returncode:
             details = "\n".join(result.stderr.splitlines()[-8:])[-3000:]
             raise DeploymentError(f"JavaScript syntax error in {script.relative_to(root)}:\n{details}")

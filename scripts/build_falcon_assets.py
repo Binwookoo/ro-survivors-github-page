@@ -121,9 +121,9 @@ def main():
     target = ASSETS / FOLDER
     report = build(client, target)
     manifest_path = ASSETS / "manifest.json"
-    manifest = json.loads(manifest_path.read_text())
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     manifest["characters"]["falcon"] = f"{FOLDER}/{NAME}.json"
-    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     outputs = []
     for path in sorted(target.iterdir()):
         if path.is_file() and path.name != "import-provenance.json":

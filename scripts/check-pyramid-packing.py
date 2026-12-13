@@ -8,7 +8,7 @@ from PIL import Image, ImageOps
 
 
 def read_json(path):
-    return json.loads(path.read_text())
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def frame_pixels(image, frame):

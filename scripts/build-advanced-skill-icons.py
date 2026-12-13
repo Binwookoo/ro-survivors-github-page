@@ -11,7 +11,7 @@ parser.add_argument('--source', type=Path, required=True)
 args = parser.parse_args()
 assets = Path(__file__).resolve().parents[1] / 'ro-survivors-frontend-2026-12-02/assets'
 manifest_path = assets / 'manifest.json'
-manifest = json.loads(manifest_path.read_text())
+manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
 provenance = {}
 for name in ('hw_ganbantein', 'pf_mindbreaker', 'am_spheremine'):
     source = args.source / 'grf-content/data/data/texture/유저인터페이스/item' / f'{name}.bmp'
@@ -27,6 +27,6 @@ for name in ('hw_ganbantein', 'pf_mindbreaker', 'am_spheremine'):
     provenance[name] = {'source': str(source.relative_to(args.source)),
                         'sourceSha256': hashlib.sha256(source.read_bytes()).hexdigest(),
                         'outputSha256': hashlib.sha256(target.read_bytes()).hexdigest()}
-manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
+manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding="utf-8")
 (assets / 'icons/advanced-skills-provenance.json').write_text(
-    json.dumps(provenance, ensure_ascii=False, indent=2) + '\n')
+    json.dumps(provenance, ensure_ascii=False, indent=2) + '\n', encoding="utf-8")

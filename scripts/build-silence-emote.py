@@ -9,7 +9,7 @@ from ro_asset_packing import save_png
 
 def main():
     sheet_path = ASSETS / "sprites/fx_emotion.json"
-    sheet = json.loads(sheet_path.read_text())
+    sheet = json.loads(sheet_path.read_text(encoding="utf-8"))
     frames = sheet["actions"]["a10"]["dirs"][0]
     x, y, width, height, *_ = sheet["frames"][frames[len(frames) // 2]]
     with Image.open(sheet_path.with_name(sheet["image"])) as atlas:

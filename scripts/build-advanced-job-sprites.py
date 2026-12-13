@@ -130,7 +130,7 @@ def main():
     args = parser.parse_args()
     client = Client(args.source.resolve())
     manifest_path = ASSETS / "manifest.json"
-    manifest = json.loads(manifest_path.read_text())
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     target = ASSETS / "parts"
     reports = []
     for job, (name, base) in JOBS.items():
@@ -149,7 +149,7 @@ def main():
                 manifest["equipment"][category][job] = {
                     gender: parts[gender] for gender in genders if gender in parts
                 }
-    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     outputs = []
     for report in reports:
         for suffix in (".json", ".png", ".pal.png"):

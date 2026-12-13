@@ -32,7 +32,7 @@ def import_native_stage(MAP, FOLDER, MONSTERS, description):
     root = args.source.resolve()
     client = Client(root)
     manifest_path = ASSETS/"manifest.json"
-    manifest = json.loads(manifest_path.read_text())
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     for category, folder in (("sprites", f"sprites/{FOLDER}/"), ("sounds", f"sounds/{FOLDER}/")):
         manifest[category] = {key: value for key, value in manifest[category].items()
                               if not value.startswith(folder) and not (category == "sounds" and key.startswith(FOLDER+"_"))}
@@ -58,7 +58,7 @@ def import_native_stage(MAP, FOLDER, MONSTERS, description):
     (ASSETS/f"bgm/{FOLDER}.mp3").write_bytes(bgm_bytes)
     manifest["bgm"][FOLDER] = f"bgm/{FOLDER}.mp3"
     manifest["maps"][MAP] = f"maps/{MAP}/map.json"
-    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2)+"\n")
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2)+ "\n", encoding="utf-8")
     outputs = []
     for folder in (f"maps/{MAP}", f"sprites/{FOLDER}", f"sounds/{FOLDER}"):
         for path in sorted((ASSETS/folder).rglob("*")) if (ASSETS/folder).exists() else []:

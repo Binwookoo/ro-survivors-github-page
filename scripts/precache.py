@@ -75,7 +75,7 @@ def release_version(root):
     if not path.is_file():
         return ""
     try:
-        version = json.loads(path.read_text()).get("version")
+        version = json.loads(path.read_text(encoding="utf-8")).get("version")
     except (ValueError, AttributeError) as error:
         raise TemplateError(f"release.json is not a valid release: {error}") from error
     return version.strip() if isinstance(version, str) else ""
@@ -92,7 +92,7 @@ def check_template(source):
 def render(root):
     """Return root/sw.js with its shell manifest, shell identity, asset revision and release version filled in."""
     root = Path(root)
-    source = (root / "sw.js").read_text()
+    source = (root / "sw.js").read_text(encoding="utf-8")
     check_template(source)
     entries, shell = shell_manifest(root)
     payload = base64.b64encode(json.dumps(entries, separators=(",", ":")).encode()).decode()
