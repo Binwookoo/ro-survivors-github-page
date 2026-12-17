@@ -53,10 +53,10 @@ def main():
         "outputs": [{"file": p.relative_to(ASSETS).as_posix(), "sha256": sha256(p.read_bytes()).hexdigest()}
                     for p in (image, sheet)]})
     path = ASSETS / "manifest.json"
-    manifest = json.loads(path.read_text())
+    manifest = json.loads(path.read_text(encoding="utf-8"))
     manifest["sprites"]["fx_biolab_aura"] = sheet.relative_to(ASSETS).as_posix()
-    path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
-    print(sheet.read_text())
+    path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(sheet.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

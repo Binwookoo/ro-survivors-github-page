@@ -14,7 +14,7 @@ def main():
     parser.add_argument("--source", type=Path, required=True)
     client = Client(parser.parse_args().source.resolve())
     catalog = ASSETS / "manifest.json"
-    manifest = json.loads(catalog.read_text())
+    manifest = json.loads(catalog.read_text(encoding="utf-8"))
     outputs = []
     textures = {"ring_red": "ring_red.tga", "current": "기류.tga",
                 **{f"super{i}": f"super{i}.bmp" for i in range(1, 6)}}
@@ -29,13 +29,13 @@ def main():
     (ASSETS / sound).write_bytes(client.read("data/wav/effect/mon_폭기.wav"))
     outputs.append(sound)
     manifest["sounds"]["monk_fury"] = sound
-    catalog.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
+    catalog.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     report = {"sources": list(client.used.values()),
               "outputs": [{"file": file, "sha256": hashlib.sha256((ASSETS / file).read_bytes()).hexdigest()}
                           for file in outputs],
               "notes": "Client pixels and audio. Magenta BMP key removed. Red tint, ring geometry and timing are applied at runtime."}
     path = ASSETS / "fxtex/monk-fury-sources.json"
-    path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
+    path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("Monk Fury:", len(outputs), "assets")
 
 

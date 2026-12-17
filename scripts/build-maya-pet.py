@@ -15,7 +15,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, required=True)
     client = Client(parser.parse_args().source.resolve())
-    manifest = json.loads((ASSETS / "manifest.json").read_text())
+    manifest = json.loads((ASSETS / "manifest.json").read_text(encoding="utf-8"))
     # Share the existing Ant Hell movement sound. The pet lives alongside the
     # other companions, outside the directory replaced by the map importer.
     target = ASSETS / manifest["sprites"]["maya_pet"]

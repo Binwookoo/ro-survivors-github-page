@@ -73,7 +73,7 @@ def manifest_hash(path):
         return 2**32 - 1
 
     # JS enumerates array-index keys first and leaves other keys in input order.
-    manifest = json.loads(path.read_text(), object_pairs_hook=lambda pairs: dict(sorted(pairs, key=key_order)))
+    manifest = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=lambda pairs: dict(sorted(pairs, key=key_order)))
     body = json.dumps(manifest, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     return hashlib.sha256(body.encode("utf-8")).hexdigest()
 
@@ -86,7 +86,7 @@ def startup_manifest(root):
             raise TemplateError("Missing startup-packs.json. Run npm run build:startup.")
         return []
     try:
-        data = json.loads(index.read_text())
+        data = json.loads(index.read_text(encoding="utf-8"))
     except ValueError as error:
         raise TemplateError("Invalid startup-packs.json") from error
     if not isinstance(data, dict) or data.get("version") not in (1, 2):

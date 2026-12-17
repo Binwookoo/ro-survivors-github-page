@@ -105,7 +105,7 @@ def courtyard_geometry(source, dest, meta):
 
 def place_capsules(source, dest, mask):
     """Reuse the lab's tank and glass meshes at their original size."""
-    data = json.loads((source/"models.json").read_text())
+    data = json.loads((source/"models.json").read_text(encoding="utf-8"))
     vertices = np.fromfile(source/"models.bin", "<f4")
     models, textures, parts, instances = [], [], [], []
     for suffix in ("몬실험관1.rsm", "실험관유리2.rsm"):
@@ -135,7 +135,7 @@ def place_capsules(source, dest, mask):
 def build_courtyard(source):
     dest = source/"arena"
     dest.mkdir()
-    meta = json.loads((source/"map.json").read_text())
+    meta = json.loads((source/"map.json").read_text(encoding="utf-8"))
     w, h = courtyard_geometry(source, dest, meta)
     pad = MARGIN*2
     walk = np.zeros((h, w), dtype="u1")
