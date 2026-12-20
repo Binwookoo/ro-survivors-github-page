@@ -274,7 +274,7 @@ def main():
     info_bytes = (root / ITEMINFO).read_bytes()
     info = read_lua_tables(info_bytes, "utf-8")["tbl"]
     manifest_path = ASSETS / "manifest.json"
-    manifest = json.loads(manifest_path.read_text())
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     target = ASSETS / "parts/equip"
     report, outputs = [], []
     for item_id, slot, name in COSMETICS:
@@ -300,7 +300,7 @@ def main():
             "From the Snow Festival in Lutie: open it or trade it in with Santa Claus in the plaza.", "_______________________", "Weight: 0"]}
         report.append({"id": item_id, "material": name, "zh": entry["identifiedDisplayName"], "icon": icon})
         outputs.append(f"items/{item_id}.png")
-    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     files = [{"file": f, "bytes": (ASSETS / f).stat().st_size, "sha256": hashlib.sha256((ASSETS / f).read_bytes()).hexdigest()}
              for f in sorted(outputs)]
     sources = list(client.used.values())

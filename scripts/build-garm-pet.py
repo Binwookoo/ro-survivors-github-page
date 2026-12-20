@@ -19,7 +19,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, required=True)
     client = Client(parser.parse_args().source.resolve())
-    manifest = json.loads((ASSETS / "manifest.json").read_text())
+    manifest = json.loads((ASSETS / "manifest.json").read_text(encoding="utf-8"))
     # The pet is keyed by the monster that drops its egg (Garm); its sheet lives beside the
     # other companions. Walk sounds reuse the Snow Festival's byte-identical copies.
     target = ASSETS / manifest["sprites"]["garm_pet"]
