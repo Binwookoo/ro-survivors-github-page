@@ -153,7 +153,7 @@ def matches(path, rendered, actions, palette, keep_ready=False):
     """Compare visible poses independently of the atlas layout and frame numbering."""
     if not path.exists():
         return False
-    data = json.loads(path.read_text())
+    data = json.loads(path.read_text(encoding="utf-8"))
     if not all((path.parent / data[k]).exists() for k in ("image", "palette")):
         return False
     sheet = Image.open(path.parent / data["image"]).convert("RGBA")
@@ -280,7 +280,7 @@ def main():
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     path = ASSETS / "manifest.json"
-    original = path.read_text()
+    original = path.read_text(encoding="utf-8")
     manifest = json.loads(original)
     catalog = json.loads(subprocess.check_output(["node", Path(__file__).with_name("equipment-catalog.mjs")]))
     info = args.item_info or args.source / "client-resources/app/System/iteminfo_new.lub"
@@ -290,7 +290,7 @@ def main():
         if result != original:
             raise ValueError("Equipment mappings are out of date")
     elif result != original:
-        path.write_text(result)
+        path.write_text(result, encoding="utf-8")
 
 
 if __name__ == "__main__":
